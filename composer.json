@@ -1,0 +1,6 @@
+{
+    "name": "project/billing",
+    "description": "Billing Project",
+    "type": "project",
+    "require": {}
+}
