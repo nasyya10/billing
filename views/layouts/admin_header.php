@@ -31,21 +31,24 @@
             <div class="flex-grow-1 overflow-auto p-3">
                 <div class="small fw-semibold text-secondary mb-2 mt-2 px-2 text-uppercase" style="letter-spacing: 1px;">Utama</div>
                 <nav class="nav flex-column mb-4">
-                    <a href="<?php echo URLROOT; ?>/AdminDashboardController" class="nav-link active fw-medium d-flex align-items-center gap-2">
+                    <a href="<?php echo URLROOT; ?>/AdminDashboardController" class="nav-link <?php echo strpos($_SERVER['REQUEST_URI'], 'AdminDashboard') !== false || $_SERVER['REQUEST_URI'] == URLROOT.'/' || $_SERVER['REQUEST_URI'] == URLROOT ? 'active' : ''; ?> fw-medium d-flex align-items-center gap-2">
                         <i class="bi bi-grid"></i> Dashboard
                     </a>
-                    <a href="<?php echo URLROOT; ?>/AdminCustomerController" class="nav-link fw-medium d-flex align-items-center gap-2">
+                    <a href="<?php echo URLROOT; ?>/AdminCustomerController" class="nav-link fw-medium d-flex align-items-center gap-2 <?php echo strpos($_SERVER['REQUEST_URI'], 'AdminCustomer') !== false ? 'active' : ''; ?>">
                         <i class="bi bi-people"></i> Pelanggan
                     </a>
                     <a href="<?php echo URLROOT; ?>/AdminPackageController" class="nav-link fw-medium d-flex align-items-center gap-2 <?php echo strpos($_SERVER['REQUEST_URI'], 'AdminPackage') !== false ? 'active' : ''; ?>">
                         <i class="bi bi-box-seam"></i> Paket Internet
                     </a>
+                    <a href="<?php echo URLROOT; ?>/AdminRouterController" class="nav-link fw-medium d-flex align-items-center gap-2 <?php echo strpos($_SERVER['REQUEST_URI'], 'AdminRouter') !== false ? 'active' : ''; ?>">
+                        <i class="bi bi-router"></i> Router / Server
+                    </a>
                 </nav>
 
                 <div class="small fw-semibold text-secondary mb-2 px-2 text-uppercase" style="letter-spacing: 1px;">Keuangan</div>
                 <nav class="nav flex-column mb-4">
-                    <a href="#" class="nav-link fw-medium d-flex align-items-center gap-2">
-                        <i class="bi bi-receipt"></i> Tagihan
+                    <a href="<?php echo URLROOT; ?>/AdminInvoiceController/generate" class="nav-link fw-medium d-flex align-items-center gap-2 <?php echo strpos($_SERVER['REQUEST_URI'], 'AdminInvoice') !== false ? 'active' : ''; ?>">
+                        <i class="bi bi-receipt"></i> Generate Tagihan
                     </a>
                     <a href="#" class="nav-link fw-medium d-flex align-items-center gap-2">
                         <i class="bi bi-graph-up"></i> Laporan
@@ -57,15 +60,17 @@
             </div>
 
             <div class="p-3 border-top border-secondary border-opacity-25 mt-auto">
-                <div class="d-flex align-items-center gap-2 mb-3 bg-dark bg-opacity-50 p-2 rounded">
-                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px;">
-                        <?php echo strtoupper(substr($_SESSION['user_name'] ?? 'A', 0, 1)); ?>
+                <a href="<?php echo URLROOT; ?>/AdminProfileController" class="text-decoration-none">
+                    <div class="d-flex align-items-center gap-2 mb-3 bg-dark bg-opacity-50 p-2 rounded border border-secondary border-opacity-25" style="transition: all 0.2s ease;">
+                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 36px; height: 36px;">
+                            <?php echo strtoupper(substr($_SESSION['user_name'] ?? 'A', 0, 1)); ?>
+                        </div>
+                        <div class="overflow-hidden">
+                            <div class="fw-semibold text-white text-truncate small"><?php echo htmlspecialchars($_SESSION['user_name'] ?? 'Admin'); ?></div>
+                            <div class="text-info" style="font-size: 0.7rem;"><i class="bi bi-gear-fill me-1"></i>Pengaturan Sistem</div>
+                        </div>
                     </div>
-                    <div class="overflow-hidden">
-                        <div class="fw-semibold text-white text-truncate small"><?php echo htmlspecialchars($_SESSION['user_name'] ?? 'Admin'); ?></div>
-                        <div class="text-secondary" style="font-size: 0.7rem;"><?php echo ucfirst($_SESSION['role'] ?? 'Admin'); ?></div>
-                    </div>
-                </div>
+                </a>
                 <a href="<?php echo URLROOT; ?>/AdminAuthController/logout" class="btn btn-outline-danger w-100 btn-sm fw-medium d-flex align-items-center justify-content-center gap-2">
                     <i class="bi bi-box-arrow-right"></i> Logout
                 </a>

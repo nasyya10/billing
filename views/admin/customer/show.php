@@ -91,13 +91,24 @@
                     <div class="col-sm-6">
                         <div class="bg-dark bg-opacity-50 p-3 rounded border border-secondary border-opacity-25">
                             <small class="text-secondary d-block mb-1">PPPoE Username</small>
-                            <span class="text-white fw-medium font-monospace"><?php echo htmlspecialchars($data['customer']->pppoe_username); ?></span>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="text-white fw-medium font-monospace"><?php echo htmlspecialchars($data['pppoe'] ? $data['pppoe']->username : '-'); ?></span>
+                                <?php if(isset($data['pppoe_status'])): ?>
+                                    <?php if($data['pppoe_status']['status'] == 'online'): ?>
+                                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25" style="font-size: 0.65rem;" title="Uptime: <?php echo $data['pppoe_status']['uptime']; ?>"><i class="bi bi-circle-fill me-1" style="font-size: 0.4rem; vertical-align: middle;"></i>Online</span>
+                                    <?php elseif($data['pppoe_status']['status'] == 'error'): ?>
+                                        <span class="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25" style="font-size: 0.65rem;"><i class="bi bi-exclamation-triangle me-1"></i>Router Error</span>
+                                    <?php else: ?>
+                                        <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25" style="font-size: 0.65rem;"><i class="bi bi-circle-fill me-1" style="font-size: 0.4rem; vertical-align: middle;"></i>Offline</span>
+                                    <?php endif; ?>
+                                <?php endif; ?>
+                            </div>
                         </div>
                     </div>
                     <div class="col-sm-6">
                         <div class="bg-dark bg-opacity-50 p-3 rounded border border-secondary border-opacity-25">
                             <small class="text-secondary d-block mb-1">PPPoE Password</small>
-                            <span class="text-white fw-medium font-monospace"><?php echo htmlspecialchars($data['customer']->pppoe_password); ?></span>
+                            <span class="text-white fw-medium font-monospace"><?php echo htmlspecialchars($data['pppoe'] ? $data['pppoe']->password : '-'); ?></span>
                         </div>
                     </div>
                     <div class="col-sm-6">

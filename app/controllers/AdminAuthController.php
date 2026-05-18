@@ -25,7 +25,7 @@ class AdminAuthController extends Controller {
                 $data = [
                     'username' => $username,
                     'error' => 'Password atau username salah'
-                ];
+               ];
                 $this->view('auth/admin-login', $data);
             }
         } else {

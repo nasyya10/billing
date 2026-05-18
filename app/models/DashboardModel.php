@@ -70,7 +70,7 @@ class DashboardModel {
     }
 
     public function getRouters() {
-        $this->db->query("SELECT * FROM routers");
+        $this->db->query("SELECT * FROM mikrotik_routers");
         return $this->db->resultSet();
     }
 }
